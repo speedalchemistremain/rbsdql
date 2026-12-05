@@ -1,0 +1,13 @@
+// 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+'use strict';
+(() => {
+ const L=window.QuantLab,esc=L.esc,V=window.QuantTheoryView;
+ const hub=document.getElementById('theory-modules');
+ if(hub)(async()=>{try{const {registry,initialBooks}=JSON.parse(document.getElementById('theory-books-data').textContent),D=await window.FoamDirectory.ready;if(!D.available)return;const books=V.booksFromDirectory(registry,D.nodes),markup=V.hub(books);if(books.length&&V.hub(initialBooks)!==markup)hub.innerHTML=markup;}catch{/* Keep the published catalog when the service is unavailable. */}})();
+ const page=document.querySelector('[data-theory-book]'),host=document.getElementById('theory-catalog');if(!page||!host)return;
+ const query=document.getElementById('theory-query'),expand=document.getElementById('theory-expand');query.value=new URLSearchParams(location.search).get('q')||'';
+ function updateExpand(){const groups=[...host.querySelectorAll('details:not([hidden])')],all=groups.length>0&&groups.every(c=>c.open);expand.textContent=all?'收起全部':'展开全部';expand.setAttribute('aria-expanded',String(all));}
+ function filter(save=true){const term=query.value.trim().toLocaleLowerCase();let count=0;for(const ch of host.querySelectorAll('.fvm-chapter')){let visible=0;const title=ch.querySelector('summary').textContent;for(const row of ch.querySelectorAll('[data-theory-unit]')){row.hidden=!!(term&&!`${title} ${row.textContent}`.toLocaleLowerCase().includes(term));if(!row.hidden)visible++;}ch.hidden=!visible;if(term&&visible)ch.open=true;count+=visible;}for(const part of host.querySelectorAll('.fvm-part'))part.hidden=!part.querySelector('.fvm-chapter:not([hidden])');document.getElementById('theory-result').textContent=`${count} 个${term?'匹配的':''}阅读单元`;document.getElementById('theory-empty').hidden=count!==0;updateExpand();if(save){const u=new URL(location.href);query.value?u.searchParams.set('q',query.value):u.searchParams.delete('q');history.replaceState(history.state,'',u);}}
+ function openHash(){const target=document.getElementById(location.hash.slice(1));if(!target||!host.contains(target))return;if(target.hidden){query.value='';filter();}target.open=true;target.scrollIntoView({block:'start'});}
+ query.addEventListener('input',()=>filter());host.addEventListener('toggle',updateExpand,true);expand.addEventListener('click',()=>{const open=expand.getAttribute('aria-expanded')!=='true';host.querySelectorAll('details:not([hidden])').forEach(c=>c.open=open);updateExpand();});window.addEventListener('hashchange',openHash);window.addEventListener('popstate',()=>{query.value=new URLSearchParams(location.search).get('q')||'';filter(false);openHash();});filter(false);openHash();
+})();

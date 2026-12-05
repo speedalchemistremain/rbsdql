@@ -1,0 +1,11 @@
+// 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+'use strict';
+const fs=require('node:fs');const path=require('node:path');const presentation=require('../lib/presentation.cjs');
+const target=path.join(hexo.base_dir,'themes/quant-lab/source/assets/vendor/katex');fs.mkdirSync(target,{recursive:true});
+fs.copyFileSync(path.join(hexo.base_dir,'node_modules/katex/dist/katex.min.css'),path.join(target,'katex.min.css'));
+fs.cpSync(path.join(hexo.base_dir,'node_modules/katex/dist/fonts'),path.join(target,'fonts'),{recursive:true});
+fs.copyFileSync(path.join(hexo.base_dir,'node_modules/katex/LICENSE'),path.join(target,'LICENSE.txt'));
+fs.copyFileSync(path.join(hexo.base_dir,'node_modules/highlight.js/LICENSE'),path.join(target,'highlight-LICENSE.txt'));
+hexo.extend.filter.register('before_post_render',data=>{data.content=presentation.protectMath(data.content);return data;},5);
+hexo.extend.filter.register('after_post_render',data=>{try{data.content=presentation.render(data.content);}catch(e){throw new Error('Formula/code rendering failed in '+data.source+': '+e.message);}return data;},20);
+hexo.extend.filter.register('after_render:html',html=>html.replace(/^[\t ]+$/gm,''));

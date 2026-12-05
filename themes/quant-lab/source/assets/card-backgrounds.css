@@ -1,0 +1,79 @@
+/* QuantLab pixel illustrations, revealed from left to right under the active palette. */
+:root { --card-scene: url('/assets/illustrations/quant-market-observatory-v1.webp'); }
+html[data-theme] body[data-section] :is(
+ .curriculum-levels>a,.curriculum-card,.topic-module,.topic-lesson,.interview-summary,.account-summary,.profile-editor,.profile-progress,.lab-card,.lab-topic-card,.fl-card,.interview-book-card,.interview-chapter,.fvm-chapter,.curriculum-stage,.stage-card,.course-route-card,.topic-collection-card,.topic-collection,
+ .foundation-card,.command-card,.dictionary-card,.fo-quick-card,.resource-card,
+ .community-topic-card,.issue-card,.science-panel,.lab-bottom-card,.reference-entry,
+ .continue-panel,.refine-panel,.lab-panel,.account-panel,.panda-badge-card,.image-card,
+ .cms-panel,.cms-moderation-card,.footer-contact-card,.fl-panel,.fl-community>a
+) {
+ --card-art: var(--card-scene);
+ --card-art-size: cover;
+ --card-art-position: 65% 60%;
+ --card-paper: var(--surface);
+ --muted: var(--card-muted,#374b42);
+ --lab-muted: var(--muted);
+ background-color: var(--card-paper);
+ background-image: linear-gradient(90deg,
+   color-mix(in srgb,var(--card-paper) var(--card-veil-start,97%),transparent) 0%,
+   color-mix(in srgb,var(--card-paper) var(--card-veil-middle,92%),transparent) 40%,
+   color-mix(in srgb,var(--card-paper) var(--card-veil-end,72%),transparent) 100%), var(--card-art);
+ background-position: center, var(--card-art-position);
+ background-size: cover, var(--card-art-size);
+ background-repeat: no-repeat;
+ border-color: var(--line-strong);
+}
+html[data-theme="dark"] body[data-section] :is(
+ .curriculum-levels>a,.curriculum-card,.topic-module,.topic-lesson,.interview-summary,.account-summary,.profile-editor,.profile-progress,.lab-card,.lab-topic-card,.fl-card,.interview-book-card,.interview-chapter,.fvm-chapter,.curriculum-stage,.stage-card,.course-route-card,.topic-collection-card,.topic-collection,
+ .foundation-card,.command-card,.dictionary-card,.fo-quick-card,.resource-card,
+ .community-topic-card,.issue-card,.science-panel,.lab-bottom-card,.reference-entry,
+ .continue-panel,.refine-panel,.lab-panel,.account-panel,.panda-badge-card,.image-card,
+ .cms-panel,.cms-moderation-card,.footer-contact-card,.fl-panel,.fl-community>a
+) { --muted: var(--card-muted,#b3c6bc); }
+/* Subject categories share an illustration, independent of card order. */
+html[data-theme] body[data-section] :is(.command-card,.dictionary-card,.reference-entry:has(a[href^="/commands/"]),.lab-card:has(a[href^="/programming/"]),[data-card-art="data"]) {
+ --card-art:url('/assets/illustrations/quant-data-workshop-v1.webp');
+}
+html[data-theme] body[data-section] :is(.curriculum-levels>a,.curriculum-card,.course-route-card,.stage-card,.curriculum-stage,.topic-collection,.interview-chapter,[data-card-art="strategy"]) {
+ --card-art:url('/assets/illustrations/quant-strategy-laboratory-v1.webp');
+}
+html[data-theme] body[data-section] :is(.resource-card,.fvm-chapter,.interview-book-card,.lab-card:has(a[href^="/theory/"]),[data-card-art="portfolio"]) {
+ --card-art:url('/assets/illustrations/quant-portfolio-library-v1.webp');
+}
+html[data-theme] body[data-section] .quant-topic {
+ --card-veil-start:97%;--card-veil-middle:91%;--card-veil-end:58%;
+ background-image:none;
+ --card-art-position:75% 65%;
+}
+html[data-theme] body[data-section] .fl-cards .quant-topic[data-card-art="data"] { --card-art:url('/assets/illustrations/quant-data-workshop-v1.webp'); }
+html[data-theme] body[data-section] .fl-cards .quant-topic[data-card-art="market"] { --card-art:url('/assets/illustrations/quant-market-observatory-v1.webp'); }
+html[data-theme] body[data-section] .fl-cards .quant-topic[data-card-art="strategy"] { --card-art:url('/assets/illustrations/quant-strategy-laboratory-v1.webp'); }
+html[data-theme] body[data-section] .fl-cards .quant-topic[data-card-art="portfolio"] { --card-art:url('/assets/illustrations/quant-portfolio-library-v1.webp'); }
+html[data-theme] body[data-section] .quant-topic .quant-topic-art {position:relative;background:linear-gradient(120deg,var(--mint),var(--surface-2));color:var(--accent);border-bottom:1px solid var(--line)}
+.quant-topic-art .quant-cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.quant-topic-art .quant-cover[hidden]{display:none}
+.quant-topic-art.has-cover>span,.quant-topic-art.has-cover>.icon{visibility:hidden}
+html[data-theme] body[data-section] .quant-topic .fl-card-text {flex:1;background-color:var(--surface);background-image:linear-gradient(90deg,color-mix(in srgb,var(--surface) var(--card-veil-start),transparent) 0%,color-mix(in srgb,var(--surface) var(--card-veil-middle),transparent) 40%,color-mix(in srgb,var(--surface) var(--card-veil-end),transparent) 100%),var(--card-art);background-position:center,80% 58%;background-size:cover;background-repeat:no-repeat}
+html[data-theme] body[data-section] :is(.lab-card-body,.fl-card-text,.topic-collection-body) { background-color: transparent; }
+html[data-theme] body[data-section] .topic-collection:not(:has(> img)) { grid-template-columns: minmax(0,1fr); }
+/* Keep selected and focused cards distinct, including keyboard navigation. */
+html[data-theme] body[data-section] :is(.lab-card,.fo-quick-card,.stage-card,.panda-badge-card,.command-card,.dictionary-card):is(.selected,[aria-selected="true"],[aria-current="true"]) {
+ --card-paper: var(--refine-selected); border-color: var(--accent);
+}
+@media (forced-colors: active) {
+ html[data-theme] body[data-section] :is(.lab-card,.fl-card,.stage-card,.command-card,.dictionary-card,.fo-quick-card,.reference-entry,.account-panel,.topic-collection,.fl-community>a) { background-image: none; }
+}
+@media print {
+ html[data-theme] body[data-section] :is(.lab-card,.fl-card,.stage-card,.command-card,.dictionary-card,.fo-quick-card,.reference-entry,.topic-collection,.fl-community>a) { background-image: none; }
+}
+
+/* Artwork belongs to cards; the page keeps its normal reading background. */
+@media(max-width:760px) {
+ :root { --card-scene: url('/assets/illustrations/quant-market-observatory-v1.webp'); }
+}
+
+html[data-theme] body[data-section] .curriculum-levels>a:nth-child(1){--card-art:url("/assets/illustrations/quant-data-workshop-v1.webp")}
+html[data-theme] body[data-section] .curriculum-levels>a:nth-child(2){--card-art:url("/assets/illustrations/quant-market-observatory-v1.webp")}
+html[data-theme] body[data-section] .curriculum-levels>a:nth-child(3){--card-art:url("/assets/illustrations/quant-strategy-laboratory-v1.webp")}
+html[data-theme] body[data-section] .curriculum-levels>a.active{--card-paper:var(--mint);border-color:var(--accent)}
+html[data-theme] body[data-section] .curriculum-levels>a{--card-veil-start:97%;--card-veil-middle:91%;--card-veil-end:70%}

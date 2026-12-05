@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="QuantLab 小鲨鱼">
+<rect width="160" height="160" rx="40" fill="#e4f0fa"/>
+<g transform="translate(9 20) scale(.89)" stroke-linecap="round" stroke-linejoin="round">
+<path fill="#4886bf" stroke="#1d3a52" stroke-width="3" d="M62 38C63 23 77 8 100 3c-8 11-9 23-3 34z"/>
+<path fill="#5d9fd5" stroke="#1d3a52" stroke-width="3" d="M80 28c33 0 54 27 54 60 0 24-22 38-54 38s-54-14-54-38c0-33 21-60 54-60z"/>
+<path fill="#fdfaf2" d="M41 95c12 6 25 9 39 9s27-3 39-9c1 14-15 25-39 25s-40-11-39-25z"/>
+<path fill="#a6d2f2" opacity=".8" d="M40 64c5-16 17-27 33-30-11 7-19 18-23 32z"/>
+<g fill="#f49d9b" opacity=".6"><ellipse cx="44" cy="96" rx="6.2" ry="3.4"/><ellipse cx="116" cy="96" rx="6.2" ry="3.4"/></g>
+<g fill="#1d3a52"><ellipse cx="58" cy="80" rx="7.4" ry="9"/><ellipse cx="102" cy="80" rx="7.4" ry="9"/></g>
+<g fill="#fff"><circle cx="60.8" cy="76.2" r="2.9"/><circle cx="104.8" cy="76.2" r="2.9"/></g>
+<path fill="#fff" stroke="#1d3a52" stroke-width="1.2" d="M69.6 104h4.6l-2.3 4.6zm16.2 0h4.6l-2.3 4.6z"/>
+<path fill="none" stroke="#1d3a52" stroke-width="3" d="M63 102q17 5 34 0"/>
+</g>
+</svg>
